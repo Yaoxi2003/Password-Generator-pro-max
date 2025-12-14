@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* font */
+  --font-primary: "JetBrains Mono", monospace;
+
+  /* Font sizes */
+  --text-password: 32px;
+  --text-str: 24px;
+  --text-body: 16px;
+  /* Color */
+  --color-text: white;
+  --color-bg: #08070B;
+  --color-strText: #54535B;
+  --color-cardBg: #24232C;
+  --color-strBg: #18171F;
+  --color-Green: #A4FFAF;
+  --color-Yellow: #F8CD65;
+  --color-Orange: #FB7C58;
+  --color-Red: #F64A4A;
+
+  /* Spacing */
+  --spacing-mobileContent: 375px;
+  --spacing-tabletContent: 540px;
+}
+
+/*========== Typography ===========*/
+
+body {
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-size: var(--text-body);
+  line-height: 1.2;
+  background: var(--color-bg);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+
+
+@layer components {
+  /* field style */
+    .space {
+      @apply p-3 sm:py-8 sm:px-6
+    }
+    .checkbox-field {
+      @apply flex flex-col gap-3 bg-cardBg
+    }
+    .str-bar {
+      @apply py-3 px-4 bg-strBg text-strText flex justify-between items-center gap-7
+    }
+    .col {
+      @apply h-[28px] w-[10px] bg-transparent border-2 border-text
+    }
+    .too-weak {
+      @apply h-[28px] w-[10px] border-2 bg-Red border-Red
+    }
+    .weak {
+      @apply h-[28px] w-[10px] border-2 bg-Orange border-Orange
+    }
+    .medium {
+      @apply h-[28px] w-[10px] border-2 bg-Yellow border-Yellow
+    }
+    .strong {
+      @apply h-[28px] w-[10px] border-2 bg-Green border-Green
+    }
+    /* button */
+    .primary-btn {
+      @apply w-full border-2 font-semibold border-Green py-3 px-5 bg-Green text-cardBg uppercase flex items-center gap-4 justify-center transition-colors duration-300 cursor-pointer
+    }
+    .primary-btn:hover {
+      @apply text-Green bg-transparent
+    }
+
+    /* range style  */
+    .slider {
+      @apply w-full h-2 bg-Green appearance-none cursor-pointer;
+    }
+    .slider::-webkit-slider-thumb {
+     @apply w-6 h-6 bg-white rounded-full appearance-none transition-colors duration-200;
+    }
+    .slider::-moz-range-thumb {
+      @apply w-7 h-7 bg-white rounded-full border-none transition-colors duration-200;
+    }
+    /* Checkbox style */
+    .checkbox {
+      @apply appearance-none w-5 h-5 border-2 border-white bg-transparent cursor-pointer checked:bg-Green checked:border-Green hover:border-Green transition-all duration-200
+    }
+}
+
+
+
+
